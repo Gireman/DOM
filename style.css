@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: rgba(245, 245, 245, 1);
+}
+
+.head {
+    width: 688px;
+    padding: 64px 0;
+    margin: 0 auto;
+}
+
+.head>h1 {
+    font-weight: 700;
+    font-size: 64px;
+    letter-spacing: -2%;
+}
+
+.head>p {
+    font-size: 21px;
+    line-height: 36px;
+}
+
+.search-tools {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 50px;
+}
+
+.input-name {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 16px;
+    line-height: 28px;
+    color: rgba(129, 129, 130, 1);
+}
+
+.input-name>input {
+    width: 416px;
+    height: 38px;
+    padding: 0 18px;
+
+}
+
+.choose-school {
+    display: flex;
+    flex-direction: column;
+}
+
+.choose-school>select {
+    width: 186px;
+    height: 42px;
+    padding: 0 15px;
+}
+
+.cards {
+    width: 688px;
+    margin: 0 auto;
+    margin-top: 50px;
+
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 334px;
+    height: 409px;
+    border-radius: 4px;
+    border: 1px solid rgba(222, 226, 230, 1);
+    background-color: rgba(255, 255, 255, 1);
+    margin-bottom: 10px;
+}
+
+.card>img {
+    width: 334px;
+    height: 192px;
+    border-radius: 4px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 24px;
+}
+
+.info>ul>li:first-child {
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.info>ul>li {
+    font-size: 16px;
+    line-height: 28px;
+}
