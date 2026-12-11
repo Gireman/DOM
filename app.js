@@ -1,100 +1,104 @@
-const students = [
-    {
-        "name": "Hermione Granger",
-        "actor": "Emma Watson",
-        "gender": "female",
-        "house": "Gryffindor",
-        "wand_core": "dragon heartstring",
-        "alive": "yes",
-        "img": "0140ootp_hermione.webp"
-    },
-    {
-        "name": "Draco Malfoy",
-        "actor": "Tom Felton",
-        "gender": "male",
-        "house": "Slytherin",
-        "wand_core": "unicorn tail-hair",
-        "alive": "yes",
-        "img": "ce861f8bf4965348a1b7940433e75037.jpg"
-    },
-    {
-        "name": "Harry Potter",
-        "actor": "Daniel Radcliffe",
-        "gender": "male",
-        "house": "Gryffindor",
-        "wand_core": "phoenix feather",
-        "alive": "yes",
-        "img": "a7a7f0beaa5b1b78d5ed0dbeb286ba98.jpg"
-    },
-    {
-        "name": "Ron Weasley",
-        "actor": "Rupert Grint",
-        "gender": "male",
-        "house": "Gryffindor",
-        "wand_core": "unicorn tail-hair",
-        "alive": "yes",
-        "img": "weasley_4.jpg"
-    },
-    {
-        "name": "Ginny Weasley",
-        "actor": "Bonnie Wright",
-        "gender": "female",
-        "house": "Gryffindor",
-        "wand_core": "yew",
-        "alive": "yes",
-        "img": "71159e2e0bc7ab445c1dae36358f3d35.jpg"
+const body = document.querySelector('body')
+const btnSwitchTheme = document.querySelector('.theme-switch')
+
+const schet = document.querySelector('.schet')
+const schetText = document.querySelector('.schet-text')
+
+const taskInput = document.querySelector('.task-input')
+const taskAdd = document.querySelector('.task-add')
+const taskList = document.querySelector('.task-list')
+const createTaskItem = document.querySelector('li')
+const taskDelete = document.querySelector('.delete')
+
+const fruitsInput = document.querySelector('.search')
+
+const selectableItems = document.querySelectorAll('.selectable-list li');
+const selectedOutput = document.querySelector('.selected-output');
+
+const form = document.querySelector('.validation-form');
+const nameInput = document.querySelector('.name-input');
+const emailInput = document.querySelector('.email-input');
+const nameError = document.querySelector('.name-error');
+const emailError = document.querySelector('.email-error');
+const successMessage = document.querySelector('.success-message');
+
+let i = 0;
+
+function changeTheme() {
+    if (body.classList == 'dark-theme') {
+        body.classList.remove(body.classList)
+    } else {
+        body.classList.add('dark-theme')
     }
-];
-
-const input = document.querySelector('input');
-const select = document.querySelector('select');
-const cardBox = document.querySelector('.cards');
-
-const maxCount = 5;
-
-printStudents(students);
-
-function printStudents(students) {
-    cardBox.innerHTML = '';
-
-    students.forEach((item) => {
-        cardBox.innerHTML += `
-        <div class="card">
-            <img src="img/${item.img}" alt="person">
-            <div class="info">
-                <ul>
-                    <li>${item.name}</li>
-                    <li>Actor: ${item.actor}</li>
-                    <li>Gender: ${item.gender}</li>
-                    <li>House: ${item.house}</li>
-                    <li>Wand core: ${item.wand_core}</li>
-                    <li>Alive: ${item.alive}</li>
-                </ul>
-            </div>
-        </div>
-    `
-    });
 }
 
+btnSwitchTheme.onclick = () => changeTheme()
 
-function filterStudents() {
-    const value = input.value.toLowerCase().trim();
-    const houseValue = select.value;
-
-    let newStudents = [];
-
-    students.forEach((item) => {
-        const matchName = item.name.toLowerCase().includes(value);
-        const matchHouse = houseValue == "" || item.house == houseValue;
-        if (matchName && matchHouse) {
-            newStudents.push(item);
-        }
-    });
-
-    printStudents(newStudents);
+function changeSchetText() {
+    schetText.innerHTML = `${schet.value.length}/100`
+    if (schet.value.length > 100) schetText.style.color = '#ff0000'
+    else schetText.style.color = ''
 }
 
-input.oninput = filterStudents;
-select.onchange = filterStudents;
+schet.oninput = () => changeSchetText()
 
-filterStudents();
+function addListItem() {
+    if (taskInput.value.length) {
+        taskList.insertAdjacentHTML('beforeend', `<li class="task-${i}">${taskInput.value} <button class="delete" onclick="deleteListItem(${i})">Удалить</button></li>`)
+        i++
+    }
+}
+
+function deleteListItem(j) {
+    document.querySelector(`.task-${j}`).remove()
+}
+
+taskAdd.onclick = () => addListItem()
+
+function searchFruits() {
+    const query = fruitsInput.value.toLowerCase();
+
+    for (let i = 0; i < 6; i++) {
+        const item = document.querySelector(`.item-${i + 1}`);
+        const text = item.textContent.toLowerCase();
+
+        item.hidden = !text.includes(query);
+    }
+}
+
+fruitsInput.oninput = searchFruits
+
+selectableItems.forEach(item => {
+    item.onclick = () => {
+        selectableItems.forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+
+        selectedOutput.textContent = item.textContent;
+    }
+});
+
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    nameError.textContent = '';
+    emailError.textContent = '';
+    successMessage.textContent = '';
+
+    let isValid = true;
+
+    if (nameInput.value.trim() === '') {
+        nameError.textContent = 'Введите имя';
+        isValid = false;
+    }
+
+    const emailValue = emailInput.value.trim();
+    if (!emailValue.includes('@') || !emailValue.includes('.')) {
+        emailError.textContent = 'Email должен содержать @ и точку';
+        isValid = false;
+    }
+
+    if (isValid) {
+        successMessage.textContent = 'Успешно';
+        form.reset();
+    }
+});
